@@ -1,0 +1,30 @@
+[tool.poetry]
+name = "smart-qa"
+version = "1.0.0"
+description = "A production-ready, optimized AI client for document Q&A with caching and structured data extraction"
+authors = ["Oluwadotun_Ilesanmi <oluwadotundennisilesanmi@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.9"
+google-generativeai = "^0.3.0"
+python-dotenv = "^1.0.0"
+tenacity = "^8.2.0"
+pydantic = "^2.5.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-mock = "^3.12.0"
+pytest-cov = "^4.1.0"
+pytest-asyncio = "^0.23.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=smart_qa --cov-report=term-missing"
